@@ -23,7 +23,7 @@
     <section class="contact-header">
       <div class="about-section">
         <ul>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="Other Pages/about.html">About Us</a></li>
           <li><a href="#contact">Contact Us</a></li>
           <li><a href="#blog">Blog</a></li>
         </ul>
@@ -74,16 +74,102 @@
     </header>
   </section>
 <!--Main Section Starts-->
+
   <main>
-    <section class="top-banner">
-      <div class="banner-content">
-        <h1>Every Seller Has a Story</h1>
-        <h1>Every Product Has a Soul</h1>
-        <p>Discover Bengal's hidden makers — jewelry artists, home bakers,<br>beauty experts, and more — all in one soulful space.</p>
+
+    <!--Carousel Settings Start-->
+    <div id="homepageCarousel" class="carousel slide" data-ride="carousel" data-interval="4000">
+
+      <!-- Indicators -->
+      <ol class="carousel-indicators">
+        <li data-target="#homepageCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#homepageCarousel" data-slide-to="1"></li>
+        <li data-target="#homepageCarousel" data-slide-to="2"></li>
+        <li data-target="#homepageCarousel" data-slide-to="3"></li>
+      </ol>
+
+      <!-- Slides -->
+      <div class="carousel-inner">
+
+        <!-- Slide 1: Jute Bag -->
+        <div class="carousel-item active">
+          <img src="/Images/slider-img-four.png" class="d-block w-100" alt="Jute Bag">
+          <div class="carousel-caption text-left">
+            <h2>Carry Tradition with Style</h2>
+            <p>Handcrafted jute bags for every occasion.</p>
+            <a href="#" class="btn btn-primary">Shop Bags</a>
+          </div>
+        </div>
+
+        <!-- Slide 2: Jewelry -->
+        <div class="carousel-item">
+          <img src="/Images/slider-img-one.png" class="d-block w-100" alt="Jewelry">
+          <div class="carousel-caption text-left">
+            <h2>Timeless Beauty, Handcrafted for You</h2>
+            <p>Discover intricate designs made by Bengal’s artisans.</p>
+            <a href="#" class="btn btn-primary">Explore Jewelry</a>
+          </div>
+        </div>
+
+        <!-- Slide 3: Salwar Kameez -->
+        <div class="carousel-item">
+          <img src="/Images/slider-img-three.png" class="d-block w-100" alt="Salwar Kameez">
+          <div class="carousel-caption text-left">
+            <h2>Draped in Heritage</h2>
+            <p>Elegant salwar kameez, stitched with cultural grace.</p>
+            <a href="#" class="btn btn-primary">Shop Clothing</a>
+          </div>
+        </div>
+
+        <!-- Slide 4: Candles -->
+        <div class="carousel-item">
+          <img src="/Images/slider-img-two.png" class="d-block w-100" alt="Candles">
+          <div class="carousel-caption text-left">
+            <h2>Light Up Your Moments</h2>
+            <p>Handmade candles to brighten your home and soul.</p>
+            <a href="#" class="btn btn-primary">Shop Home Decor</a>
+          </div>
+        </div>
+
       </div>
+
+      <!-- Controls -->
+      <a class="carousel-control-prev" href="#homepageCarousel" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next" href="#homepageCarousel" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+      </a>
+
+    </div>
+      
+    <!--Carousel Settings End-->
+
+    <section class="featured-section-wrapper">
+      <h1>Featured For You</h1>
+      <section class="featured-nav">
+        <a href="#featured-products" class="featured-btn">Products</a>
+        <a href="#featured-services" class="featured-btn">Services</a>
+      </section>
+
+      <!-- Featured Products -->
+      <section id="featured-products" class="featured-section">
+        <h2>Featured Products</h2>
+        <p>Handpicked treasures from Bengal’s artisans.</p>
+        <!-- Product cards will go here -->
+      </section>
+
+      <!-- Featured Services -->
+      <section id="featured-services" class="featured-section">
+        <h2>Featured Services</h2>
+        <p>Top services from Bengal’s skilled professionals.</p>
+        <!-- Service cards will go here -->
+      </section>
     </section>
-    
   </main>
+  
 <!--Main Section Ends-->
   <section class="footer-wrapper">
     <footer>
@@ -170,12 +256,22 @@
   <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
   <!--Popper JS CDN-->
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2SANTeDJ7l5A2n9Y/jp6a16W1QzJRo3axm3G5v5pV0P9CK9" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
 
   <!--BootStrap JS CDN-->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
   <!--JS Files-->
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>
