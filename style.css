@@ -471,8 +471,134 @@ footer h5{
     font-size: 20px;
     color: #fff8f0;
 }
+
+/* Make carousel height fit viewport */
+#homepageCarousel {
+  height: calc(100vh - 46px - 80px); /* subtract black bar (46px) + menu bar (~80px) */
+  overflow: hidden;
+}
+
+#homepageCarousel .carousel-item {
+  height: 100%;
+}
+
+#homepageCarousel .carousel-item img {
+  height: 100%;
+  object-fit: cover; /* fills container without distortion */
+}
+
+/* On very short viewports like 384px */
+@media (max-height: 500px) {
+  #homepageCarousel {
+    height: calc(100vh - 46px); /* Reduce subtraction if menu collapses */
+  }
+}
+
 /*----Carousel Settings End----*/
 
+/*--Trust Signals Section Settings Start--*/
+
+.trust-signals {
+    background-color: #3B2F2A;
+    padding: 20px 20px;
+    text-align: center;
+}
+
+.trust-heading {
+    font-size: 27px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #F9F4EF;
+}
+
+.trust-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.trust-item{
+    flex: 1 1 160px;
+    max-width: 200px;
+    padding: 10px;
+}
+
+.trust-item i{
+    font-size: 36px;
+    color: #D4AF37;
+    margin-bottom: 10px;
+}
+
+.trust-item p{
+    font-size: 15px;
+    font-weight: 500;
+    color: #F9F4EF;
+    margin: 0;
+}
+
+/*--Trust Signals Section Settings Ends--*/
+
+
+/*--Seller Spotlight Section Settings Start--*/
+.seller-spotlight-section-wrapper{
+    background-color: rgba(248, 243, 240, 0.9);
+    padding: 40px 20px 50px;
+}
+
+.seller-spotlight-section-wrapper h1{
+    font-size: 50px;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #4a3c35;
+}
+
+.seller-spotlight-section {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.seller-spotlight {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    background-color: #F2E4D8;
+    padding-top: 20px;
+    border-radius: 30px;
+    width: 180px;
+    height: 220px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.seller-spotlight:hover{
+    text-decoration: none;
+    color: #3A2F2A;
+    transform: scale(1.07);
+    background-color: rgba(217, 173, 140, 0.4);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.seller-spotlight img {
+    width: 120px;
+    height: 120px;
+    border-radius: 60px;
+}
+
+.seller-spotlight p {
+    text-align: center;
+    color: #5A504C;
+}
+
+.seller-spotlight h6 {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #3A2C27;
+}
+
+/*--Seller Spotlight Section Settings End--*/
 /*----Featured Products & Services Settings Start-----*/
 .featured-section-wrapper{
     background-color: #d7bfa4;
@@ -486,47 +612,164 @@ footer h5{
 }
 
 .featured-nav {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px 0;
 }
 
 .featured-btn {
-  background-color: #b84e3c;
-  color: #fff8f0;
-  padding: 15px 40px;
-  font-size: 18px;
-  border-radius: 40px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+    background-color: #b84e3c;
+    color: #fff8f0;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 40px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .featured-btn:hover {
-  background-color: #a54232;
-  transform: scale(1.05);
-  text-decoration: none;
-  color: #fff8f0;
+    background-color: #a54232;
+    transform: scale(1.05);
+    text-decoration: none;
+    color: #fff8f0;
 }
 
 .featured-section {
-  padding: 40px 5%;
-  text-align: center;
+    padding: 40px 5%;
+    text-align: center;
 }
 
 .featured-section h2 {
-  font-size: 35px;
-  color: #2b211c;
-  margin-bottom: 10px;
+    font-size: 35px;
+    color: #2b211c;
+    margin-bottom: 10px;
 }
 
 .featured-section p{
-  color: #4a3c35;
-  font-size: 17px;
-  margin-bottom: 25px;
+    color: #4a3c35;
+    font-size: 17px;
+    margin-bottom: 25px;
 }
 
+/*------Featured Products & Services Slider Settings Start-------*/
+
+.product-card {
+    background: #fff8f0;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    color: #2b211c;
+    margin: 10px 0 5px;
+}
+
+.product-card p {
+    color: #4a3c35;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.product-card a{
+    background-color: #b84e3c;
+    color: #fff8f0;
+    padding: 7px 25px;
+    font-size: 14px;
+    border-radius: 40px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.product-card a:hover{
+    background-color: #a54232;
+    transform: scale(1.05);
+    text-decoration: none;
+    color: #fff8f0;
+}
+
+.first-featured-product-slider {
+    margin-bottom: 20px;
+}
+/*------Featured Products & Services Slider Settings End-------*/
+
 /*----Featured Products & Services Settings End-----*/
+
+/*----Search By Categories Settings Starts-----*/
+
+.categories-section-wrapper{
+    background-color: #fff;
+    padding: 70px 0 50px;
+}
+
+.categories-section-wrapper h1{
+    color: #4a3c35;
+    font-size: 60px;
+    text-align: center;
+}
+
+.categories-div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 20px;
+}
+
+.first-row-categories-buttons{
+    padding-bottom: 20px;
+}
+
+.second-row-categories-buttons{
+    padding-top: 20px;
+}
+
+.categories-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  width: 140px;
+  height: 140px;
+  background: #E2C1A8; /* Light background for contrast */
+  color: #3A2F2A; /* Terracotta text/icons */
+  border-radius: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.categories-btn i{
+    font-size: 35px;
+}
+
+.categories-btn p{
+    text-align: center;
+    font-size: 18px;
+    word-spacing: 28px;
+}
+
+.categories-btn:hover{
+    text-decoration: none;
+    color: #3A2F2A;
+    transform: scale(1.07);
+    background-color: #D9AD8C;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+/*----Search By Categories Setting Ends------*/
+
 
 /*-------------Main Body Settings End-------------*/
